@@ -11,3 +11,4 @@ statsmodels>=0.14.2
 prophet>=1.1.5
 matplotlib>=3.8
 plotly>=5.22
+huggingface_hub
