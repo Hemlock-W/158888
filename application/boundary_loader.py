@@ -38,7 +38,7 @@ class BoundaryDataLoader:
         # st.markdown(Path(self.meshblock_shp).exists())
         # st.markdown(Path(self.meshblock_shp).stat().st_size)
         meshblock_path = hf_hub_download(
-            repo_id="AmethystR/project158888",
+            repo_id="AmethystR/Project158888",
             filename=self.meshblock_shp,
             repo_type="dataset",
             token=os.environ["HF_TOKEN"]
@@ -47,7 +47,7 @@ class BoundaryDataLoader:
 
     def load_districts(self) -> gpd.GeoDataFrame:
         district_path = hf_hub_download(
-            repo_id="AmethystR/project158888",
+            repo_id="AmethystR/Project158888",
             filename=self.district_shp,
             repo_type="dataset",
             token=os.environ["HF_TOKEN"]
