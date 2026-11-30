@@ -10,6 +10,8 @@ import pandas as pd
 import numpy as np
 import streamlit as st
 from pathlib import Path
+from huggingface_hub import hf_hub_download
+import os
 
 def _norm(s: str) -> str:
     return str(s).strip().casefold()
@@ -17,8 +19,8 @@ def _norm(s: str) -> str:
 class BoundaryDataLoader:
     def __init__(
         self,
-        meshblock_shp:str           = "data/meshblock.gpkg",
-        district_shp:str            = "data/district.gpkg",
+        meshblock_shp:str           = "meshblock.gpkg",
+        district_shp:str            = "district.gpkg",
         population_col              = ("GENERAL_EL", "MAORI_ELEC"),
         district_name_col:str       = "DISTRICT_N",
         missing_value_sentinel:int  = -999,
@@ -35,10 +37,22 @@ class BoundaryDataLoader:
     def load_meshblocks(self) -> gpd.GeoDataFrame:
         # st.markdown(Path(self.meshblock_shp).exists())
         # st.markdown(Path(self.meshblock_shp).stat().st_size)
-        return gpd.read_file(self.meshblock_shp)
+        meshblock_path = hf_hub_download(
+            repo_id="AmethystR/project158888",
+            filename=self.meshblock_shp,
+            repo_type="dataset",
+            token=os.environ["HF_TOKEN"]
+        )
+        return gpd.read_file(meshblock_path)
 
     def load_districts(self) -> gpd.GeoDataFrame:
-        return gpd.read_file(self.district_shp)
+        district_path = hf_hub_download(
+            repo_id="AmethystR/project158888",
+            filename=self.district_shp,
+            repo_type="dataset",
+            token=os.environ["HF_TOKEN"]
+        )
+        return gpd.read_file(district_path)
 
 
     def drop_geometry(self, gdf:gpd.GeoDataFrame) -> pd.DataFrame:
