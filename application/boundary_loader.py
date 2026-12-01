@@ -43,7 +43,7 @@ class BoundaryDataLoader:
             repo_type="dataset",
             token=os.environ["HF_TOKEN"]
         )
-        return gpd.read_file(meshblock_path)
+        return gpd.read_file(meshblock_path, engine="pyogrio")
 
     def load_districts(self) -> gpd.GeoDataFrame:
         district_path = hf_hub_download(
@@ -52,7 +52,7 @@ class BoundaryDataLoader:
             repo_type="dataset",
             token=os.environ["HF_TOKEN"]
         )
-        return gpd.read_file(district_path)
+        return gpd.read_file(district_path, engine="pyogrio")
 
 
     def drop_geometry(self, gdf:gpd.GeoDataFrame) -> pd.DataFrame:
